@@ -27,57 +27,73 @@
       <div class="auth-box">
         <h2>Register</h2>
 
-        <div class="form-success" id="success" role="status" hidden></div>
-
-        <form id="register-form" novalidate>
+        <!-- method="dialog": the browser checks the fields but sends nothing, there is no register API yet -->
+        <form class="register-form" method="dialog">
+          <!-- the CSS shows the student or the faculty fields, depending on this choice -->
           <div class="toggle">
-            <button type="button" data-type="Student">Student</button>
-            <button type="button" data-type="Faculty">Faculty</button>
+            <label><input type="radio" name="user_type" id="type-student" value="Student" checked> Student</label>
+            <label><input type="radio" name="user_type" id="type-faculty" value="Faculty"> Faculty</label>
           </div>
 
           <div class="form-grid">
             <div class="field">
               <label for="first_name">First name</label>
-              <input class="input" id="first_name" name="first_name" maxlength="50" autocomplete="given-name">
+              <input class="input" id="first_name" name="first_name" maxlength="50" required>
             </div>
             <div class="field">
               <label for="last_name">Last name</label>
-              <input class="input" id="last_name" name="last_name" maxlength="50" autocomplete="family-name">
+              <input class="input" id="last_name" name="last_name" maxlength="50" required>
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <input class="input" type="email" id="email" name="email" maxlength="100" autocomplete="email">
+              <input class="input" type="email" id="email" name="email" maxlength="100" required>
             </div>
             <div class="field">
               <label for="phone">Phone (optional)</label>
-              <input class="input" type="tel" id="phone" name="phone" maxlength="15" autocomplete="tel">
+              <input class="input" type="tel" id="phone" name="phone" maxlength="15">
             </div>
             <div class="field field-wide">
               <label for="password">Password (at least 6 characters)</label>
-              <input class="input" type="password" id="password" name="password" autocomplete="new-password">
+              <input class="input" type="password" id="password" name="password" minlength="6" autocomplete="new-password" required>
             </div>
             <div class="field field-wide">
               <label for="dept_id">Department</label>
-              <select class="input" id="dept_id" name="dept_id"></select>
+              <select class="input" id="dept_id" name="dept_id" required>
+                <option value="">Select department</option>
+                <option value="1">CSE - Computer Science and Engineering</option>
+                <option value="2">EEE - Electrical and Electronic Engineering</option>
+                <option value="3">CE - Civil Engineering</option>
+                <option value="4">ME - Mechanical Engineering</option>
+                <option value="5">BBA - Business Administration</option>
+                <option value="6">ENG - English</option>
+              </select>
             </div>
           </div>
 
-          <fieldset class="field-group" id="student-fields">
+          <div class="student-fields">
             <div class="field">
               <label for="student_no">Student ID</label>
               <input class="input" id="student_no" name="student_no" maxlength="20">
             </div>
             <div class="field">
               <label for="group_id">Batch, section and lab group</label>
-              <select class="input" id="group_id" name="group_id"></select>
+              <select class="input" id="group_id" name="group_id">
+                <option value="">Select batch, section and group</option>
+                <option value="1">CSE-22 (L3T1) · Section A · Group A1</option>
+                <option value="2">CSE-22 (L3T1) · Section A · Group A2</option>
+                <option value="3">CSE-22 (L3T1) · Section B · Group B1</option>
+                <option value="4">CSE-22 (L3T1) · Section B · Group B2</option>
+                <option value="5">CSE-23 (L2T2) · Section A · Group A1</option>
+                <option value="6">CSE-23 (L2T2) · Section A · Group A2</option>
+                <option value="7">EEE-22 (L3T1) · Section A · Group A1</option>
+                <option value="8">EEE-22 (L3T1) · Section A · Group A2</option>
+                <option value="9">BBA-24 (L1T2) · Section A · Group A1</option>
+                <option value="10">BBA-24 (L1T2) · Section A · Group A2</option>
+              </select>
             </div>
-            <div class="field">
-              <div class="field-title">Interests (optional)</div>
-              <div class="check-list" id="interest-list"></div>
-            </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="field-group" id="faculty-fields">
+          <div class="faculty-fields">
             <div class="field">
               <label for="designation">Designation</label>
               <select class="input" id="designation" name="designation">
@@ -89,207 +105,15 @@
                 <option>Professor</option>
               </select>
             </div>
-            <div class="field">
-              <div class="field-title">Courses you can teach (optional)</div>
-              <div class="check-list check-list-long" id="course-list"></div>
-            </div>
-          </fieldset>
+            <p class="hint">A faculty account can log in only after an admin approves it.</p>
+          </div>
 
-          <div class="form-error" id="register-error" role="alert" hidden></div>
-          <button class="btn btn-block" id="register-button">Create account</button>
+          <button class="btn btn-block">Create account</button>
         </form>
 
         <p class="auth-switch">Already have an account? <a href="/index.html">Log in</a></p>
       </div>
     </main>
   </div>
-
-  <script src="/js/mock.js"></script>
-  <script src="/js/common.js"></script>
-  <script>
-    const form = document.getElementById('register-form');
-    const errorBox = document.getElementById('register-error');
-    const registerButton = document.getElementById('register-button');
-    const studentFields = document.getElementById('student-fields');
-    const facultyFields = document.getElementById('faculty-fields');
-
-    // fields that may not be empty, with the message to show
-    const commonRequired = {
-      first_name: 'First name is required',
-      last_name: 'Last name is required',
-      email: 'Email is required',
-      password: 'Password is required',
-      dept_id: 'Select your department',
-    };
-    const studentRequired = {
-      student_no: 'Student ID is required',
-      group_id: 'Select your batch, section and group',
-    };
-    const facultyRequired = {
-      designation: 'Select your designation',
-    };
-
-    let userType = 'Student';
-    let lists = { departments: [], groups: [], courses: [], interests: [] };
-
-    /* ---------- Filling the form ---------- */
-
-    // Makes the checkboxes of interests or courses.
-    function checkBoxes(list, name, idKey, getText) {
-      return list.map((item) => `
-        <label>
-          <input type="checkbox" name="${name}[]" value="${esc(item[idKey])}">
-          ${esc(getText(item))}
-        </label>`).join('');
-    }
-
-    // Example: "CSE-22 (L3T1) · Section A · Group A1"
-    function groupText(group) {
-      const dept = lists.departments.find((d) => d.dept_id === group.dept_id);
-      return `${dept.dept_code}-${group.batch_no} (L${group.level}T${group.term}) · Section ${group.section_name} · Group ${group.group_name}`;
-    }
-
-    // Shows only the groups and courses of the chosen department.
-    function showDepartment() {
-      const deptId = Number(form.dept_id.value);
-      const groups = lists.groups.filter((g) => g.dept_id === deptId);
-      const courses = lists.courses.filter((c) => c.dept_id === deptId);
-
-      let firstOption = 'Select batch, section and group';
-      if (!deptId) {
-        firstOption = 'Select department first';
-      } else if (groups.length === 0) {
-        firstOption = 'No section in this department yet';
-      }
-      form.group_id.innerHTML = `<option value="">${firstOption}</option>`
-        + options(groups, 'group_id', groupText);
-
-      const noCourse = deptId ? 'No course in this department yet' : 'Select department first';
-      document.getElementById('course-list').innerHTML =
-        checkBoxes(courses, 'course_ids', 'course_id', (c) => `${c.course_code} ${c.title}`)
-        || `<span class="muted">${noCourse}</span>`;
-    }
-
-    // Gets the lists from the server and puts them in the form.
-    async function loadLists() {
-      try {
-        lists = await api('/auth/options');
-      } catch (error) {
-        showError(error.message);
-      }
-      form.dept_id.innerHTML = '<option value="">Select department</option>'
-        + options(lists.departments, 'dept_id', (d) => `${d.dept_code} - ${d.dept_name}`);
-      document.getElementById('interest-list').innerHTML =
-        checkBoxes(lists.interests, 'interest_ids', 'interest_id', (i) => i.interest_name);
-      showDepartment();
-    }
-
-    // Switches between the student form and the faculty form.
-    function chooseType(type) {
-      userType = type;
-      document.querySelectorAll('.toggle button').forEach((button) => {
-        const chosen = button.dataset.type === type;
-        button.classList.toggle('active', chosen);
-        button.setAttribute('aria-pressed', chosen);
-      });
-
-      // a disabled fieldset is not read by formData()
-      studentFields.hidden = studentFields.disabled = type !== 'Student';
-      facultyFields.hidden = facultyFields.disabled = type !== 'Faculty';
-      clearErrors();
-    }
-
-    /* ---------- Checking and sending ---------- */
-
-    // Shows a message above the button.
-    function showError(message) {
-      errorBox.textContent = message;
-      errorBox.hidden = false;
-    }
-
-    // Removes all old error messages.
-    function clearErrors() {
-      errorBox.hidden = true;
-      form.querySelectorAll('.field-error').forEach((message) => message.remove());
-      form.querySelectorAll('.invalid').forEach((field) => {
-        field.classList.remove('invalid');
-        field.removeAttribute('aria-invalid');
-      });
-    }
-
-    // Marks one field and writes the problem under it.
-    function showFieldError(name, message) {
-      const field = form[name];
-      field.classList.add('invalid');
-      field.setAttribute('aria-invalid', 'true');
-
-      const text = document.createElement('div');
-      text.className = 'field-error';
-      text.textContent = message;
-      field.after(text);
-    }
-
-    // Returns the problems of the form, like { email: 'Email is required' }.
-    function findErrors(data) {
-      const special = userType === 'Student' ? studentRequired : facultyRequired;
-      const required = { ...commonRequired, ...special };
-      const errors = {};
-
-      for (const name in required) {
-        if (!data[name]) {
-          errors[name] = required[name];
-        }
-      }
-      if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) {
-        errors.email = 'This email does not look right';
-      }
-      if (data.password && data.password.length < 6) {
-        errors.password = 'Use at least 6 characters';
-      }
-      return errors;
-    }
-
-    // Hides the form and shows what happens next.
-    function showSuccess(message) {
-      const success = document.getElementById('success');
-      success.textContent = message;
-      success.hidden = false;
-      form.hidden = true;
-      window.scrollTo(0, 0);
-    }
-
-    // Runs when the form is sent.
-    async function register(event) {
-      event.preventDefault();
-      clearErrors();
-
-      const data = formData(form);
-      const errors = findErrors(data);
-      const wrongFields = Object.keys(errors);
-      if (wrongFields.length > 0) {
-        wrongFields.forEach((name) => showFieldError(name, errors[name]));
-        form.querySelector('.invalid').focus();
-        return;
-      }
-
-      registerButton.disabled = true;
-      try {
-        const answer = await api('/auth/register', 'POST', { user_type: userType, ...data });
-        showSuccess(answer.message);
-      } catch (error) {
-        showError(error.message);
-        registerButton.disabled = false;
-      }
-    }
-
-    document.querySelectorAll('.toggle button').forEach((button) => {
-      button.addEventListener('click', () => chooseType(button.dataset.type));
-    });
-    form.dept_id.addEventListener('change', showDepartment);
-    form.addEventListener('submit', register);
-
-    chooseType('Student');
-    loadLists();
-  </script>
 </body>
 </html>

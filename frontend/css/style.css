@@ -655,20 +655,33 @@ input[type="radio"] {
   border: 1px solid var(--ink);
 }
 
-.toggle button {
+.toggle label {
   flex: 1;
   padding: 9px;
-  background: var(--paper);
-  border: 0;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
+  text-align: center;
   cursor: pointer;
 }
 
-.toggle button.active {
+/* the round button is hidden, the whole label works as the button */
+.toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle label:has(input:checked) {
   background: var(--ink);
   color: var(--paper);
+}
+
+.toggle label:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* show only the fields of the chosen role */
+.register-form:has(#type-student:checked) .faculty-fields,
+.register-form:has(#type-faculty:checked) .student-fields {
+  display: none;
 }
 
 /* ---------- 14. Phones ---------- */
