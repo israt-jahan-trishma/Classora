@@ -131,28 +131,8 @@ button {
   cursor: pointer;
 }
 
-.register-text {
-  margin: 24px 0 8px;
-}
-
-.register-links {
-  display: flex;
-  gap: 12px;
-}
-
-/* the two links share the row equally */
-.register-links a {
-  flex: 1;
-  padding: 8px;
-  border: 1px solid var(--ink);
+a {
   color: var(--ink);
-  text-align: center;
-  text-decoration: none;
-}
-
-.register-links a:hover {
-  background: var(--ink);
-  color: var(--paper);
 }
 
 /* ---------- Phones: one column, form near the top ---------- */

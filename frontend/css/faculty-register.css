@@ -46,6 +46,26 @@ main {
   border: 1px solid var(--line);
 }
 
+/* Student / Faculty switch */
+.tabs {
+  display: flex;
+  margin-bottom: 24px;
+  border: 1px solid var(--ink);
+}
+
+.tabs a {
+  flex: 1;
+  padding: 9px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* the page we are on now */
+.tabs a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 h1 {
   margin: 0;
   font-family: var(--serif);
