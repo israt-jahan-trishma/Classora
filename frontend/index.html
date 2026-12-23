@@ -4,45 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in - Classora</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
-  <div class="auth">
-    <section class="auth-brand">
-      <span class="wordmark">Classora</span>
-      <div>
-        <h1>Intelligent Academic Scheduling &amp; Productivity System</h1>
-        <p class="auth-tagline">Your Campus. Your Time. Your Flow.</p>
-        <ul class="auth-features">
-          <li>Your own class routine, always up to date</li>
-          <li>Room, teacher and section conflicts are blocked</li>
-          <li>A notification for every change</li>
-          <li>Reminders and ideas for your free time</li>
-        </ul>
+  <section class="brand">
+    <span class="wordmark">Classora</span>
+    <div>
+      <h1>Intelligent Academic Scheduling &amp; Productivity System</h1>
+      <p class="tagline">Your Campus. Your Time. Your Flow.</p>
+      <ul class="features">
+        <li>Your own class routine, always up to date</li>
+        <li>Room, teacher and section conflicts are blocked</li>
+        <li>A notification for every change</li>
+        <li>Reminders and ideas for your free time</li>
+      </ul>
+    </div>
+    <div class="university">Bangladesh Army International University of Science and Technology</div>
+  </section>
+
+  <main class="content">
+    <div class="box">
+      <h2>Log in</h2>
+
+      <!-- method="dialog": the browser checks the fields but sends nothing, there is no login API yet -->
+      <form method="dialog">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button>Log in</button>
+      </form>
+
+      <p class="register-text">No account yet? Register as</p>
+      <div class="register-links">
+        <a href="/student-register.html">Student</a>
+        <a href="/faculty-register.html">Faculty</a>
       </div>
-      <div class="auth-footer">Bangladesh Army International University of Science and Technology</div>
-    </section>
-
-    <main class="auth-form">
-      <div class="auth-box">
-        <h2>Log in</h2>
-
-        <!-- method="dialog": the browser checks the fields but sends nothing, there is no login API yet -->
-        <form method="dialog">
-          <div class="field">
-            <label for="email">Email</label>
-            <input class="input" type="email" id="email" name="email" autocomplete="username" required>
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input class="input" type="password" id="password" name="password" autocomplete="current-password" required>
-          </div>
-          <button class="btn btn-block">Log in</button>
-        </form>
-
-        <p class="auth-switch">No account yet? <a href="/register.html">Register</a></p>
-      </div>
-    </main>
-  </div>
+    </div>
+  </main>
 </body>
 </html>

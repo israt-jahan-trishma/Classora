@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student registration - Classora</title>
+  <link rel="stylesheet" href="/css/student-register.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">Classora</span>
+  </header>
+
+  <main>
+    <h1>Student registration</h1>
+    <p class="subtitle">Your account is active right after registration.</p>
+
+    <!-- method="dialog": the browser checks the fields but sends nothing, there is no register API yet -->
+    <form method="dialog">
+      <div>
+        <label for="first_name">First name</label>
+        <input id="first_name" name="first_name" maxlength="50" required>
+      </div>
+      <div>
+        <label for="last_name">Last name</label>
+        <input id="last_name" name="last_name" maxlength="50" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" maxlength="100" required>
+      </div>
+      <div>
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" maxlength="15">
+      </div>
+      <div>
+        <label for="password">Password (at least 6 characters)</label>
+        <input type="password" id="password" name="password" minlength="6" autocomplete="new-password" required>
+      </div>
+      <div>
+        <label for="student_no">Student ID</label>
+        <input id="student_no" name="student_no" maxlength="20" required>
+      </div>
+      <div class="wide">
+        <label for="group_id">Batch, section and lab group</label>
+        <select id="group_id" name="group_id" required>
+          <option value="">Select batch, section and group</option>
+          <optgroup label="Computer Science and Engineering">
+            <option value="1">CSE-22 (L3T1) · Section A · Group A1</option>
+            <option value="2">CSE-22 (L3T1) · Section A · Group A2</option>
+            <option value="3">CSE-22 (L3T1) · Section B · Group B1</option>
+            <option value="4">CSE-22 (L3T1) · Section B · Group B2</option>
+            <option value="5">CSE-23 (L2T2) · Section A · Group A1</option>
+            <option value="6">CSE-23 (L2T2) · Section A · Group A2</option>
+          </optgroup>
+          <optgroup label="Electrical and Electronic Engineering">
+            <option value="7">EEE-22 (L3T1) · Section A · Group A1</option>
+            <option value="8">EEE-22 (L3T1) · Section A · Group A2</option>
+          </optgroup>
+          <optgroup label="Business Administration">
+            <option value="9">BBA-24 (L1T2) · Section A · Group A1</option>
+            <option value="10">BBA-24 (L1T2) · Section A · Group A2</option>
+          </optgroup>
+        </select>
+      </div>
+      <button class="wide">Create student account</button>
+    </form>
+
+    <p>Already have an account? <a href="/index.html">Log in</a></p>
+  </main>
+</body>
+</html>

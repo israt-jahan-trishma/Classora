@@ -1,0 +1,126 @@
+/* Faculty registration page: black bar on top, form in the middle */
+
+:root {
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: #d4d4d4;
+  --paper: #ffffff;
+  --wash: #f5f5f5;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Top bar ---------- */
+header {
+  padding: 14px 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ---------- Form box ---------- */
+main {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+/* the approval rule is important, so it gets a border */
+.notice {
+  margin: 16px 0 24px;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  border-left-width: 4px;
+}
+
+/* two fields in one row */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* takes the full row */
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+}
+
+button {
+  padding: 9px 16px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--ink);
+}
+
+/* ---------- Phones: one field in a row ---------- */
+@media (max-width: 759px) {
+  main {
+    margin: 0;
+    padding: 24px 20px;
+    border: 0;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+}
