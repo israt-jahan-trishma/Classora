@@ -96,6 +96,13 @@ function guard(role) {
   return user;
 }
 
+// Writes the user's name and role in the top bar and makes the Log out button work.
+function showUser(user) {
+  document.getElementById('user-name').textContent = user.first_name + ' ' + user.last_name;
+  document.getElementById('user-role').textContent = user.user_type;
+  document.getElementById('logout-button').addEventListener('click', logout);
+}
+
 /* ---------- 3. Changing views with #hash ---------- */
 
 // Shows one view at a time without reloading the page.
@@ -243,7 +250,8 @@ function esc(text) {
 function formData(form) {
   const data = {};
   for (const field of form.elements) {
-    if (!field.name) {
+    // skip buttons and the hidden part of a form (inside a disabled fieldset)
+    if (!field.name || field.matches(':disabled')) {
       continue;
     }
     if (field.name.endsWith('[]')) {

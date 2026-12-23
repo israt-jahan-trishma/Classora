@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Classora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth">
+    <section class="auth-brand">
+      <span class="wordmark">Classora</span>
+      <div>
+        <h1>Intelligent Academic Scheduling &amp; Productivity System</h1>
+        <p class="auth-tagline">Your Campus. Your Time. Your Flow.</p>
+        <ul class="auth-features">
+          <li>Your own class routine, always up to date</li>
+          <li>Room, teacher and section conflicts are blocked</li>
+          <li>A notification for every change</li>
+          <li>Reminders and ideas for your free time</li>
+        </ul>
+      </div>
+      <div class="auth-footer">Bangladesh Army International University of Science and Technology</div>
+    </section>
+
+    <main class="auth-form">
+      <div class="auth-box">
+        <h2>Log in</h2>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password">
+          </div>
+          <div class="form-error" id="login-error" role="alert" hidden></div>
+          <button class="btn btn-block" id="login-button">Log in</button>
+        </form>
+
+        <p class="auth-switch">No account yet? <a href="/register.html">Register</a></p>
+
+        <h3 class="demo-title">Demo accounts</h3>
+        <table class="table demo-table">
+          <thead>
+            <tr><th>Role</th><th>Email</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Student</td>
+              <td>1120080@student.classora.local</td>
+              <td><button type="button" class="btn btn-outline btn-small" data-email="1120080@student.classora.local" data-password="student123">Use</button></td>
+            </tr>
+            <tr>
+              <td>Faculty</td>
+              <td>tanvir@classora.local</td>
+              <td><button type="button" class="btn btn-outline btn-small" data-email="tanvir@classora.local" data-password="faculty123">Use</button></td>
+            </tr>
+            <tr>
+              <td>Admin</td>
+              <td>admin@classora.local</td>
+              <td><button type="button" class="btn btn-outline btn-small" data-email="admin@classora.local" data-password="admin123">Use</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/mock.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+    const loginButton = document.getElementById('login-button');
+
+    // Shows a message above the Log in button.
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+    }
+
+    // Runs when the form is sent: checks the login and opens the page of that role.
+    async function login(event) {
+      event.preventDefault();
+      errorBox.hidden = true;
+
+      const { email, password } = formData(form);
+      if (!email || !password) {
+        showError('Please enter your email and password');
+        return;
+      }
+
+      loginButton.disabled = true;
+      try {
+        const answer = await api('/auth/login', 'POST', { email, password });
+        saveSession(answer.token, answer.user);
+        location.href = answer.user.home;
+      } catch (error) {
+        showError(error.message);
+        loginButton.disabled = false;
+      }
+    }
+
+    // Copies a demo account into the form.
+    function useDemoAccount(event) {
+      form.email.value = event.target.dataset.email;
+      form.password.value = event.target.dataset.password;
+      errorBox.hidden = true;
+      loginButton.focus();
+    }
+
+    form.addEventListener('submit', login);
+    document.querySelectorAll('.demo-table button').forEach((button) => {
+      button.addEventListener('click', useDemoAccount);
+    });
+
+    // someone who is already logged in does not need this page
+    if (currentUser()) {
+      location.href = currentUser().home;
+    }
+  </script>
+</body>
+</html>

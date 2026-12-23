@@ -94,6 +94,25 @@ function mockLogin(body) {
   return { token: 'mock-token-' + account.user.user_id, user: account.user };
 }
 
+// Answers the register form. The new account is not kept, that needs the real database.
+function mockRegister(body) {
+  const email = body.email.toLowerCase();
+  if (mockAccounts.some((a) => a.user.email === email)) {
+    throw apiError(409, 'This email is already registered');
+  }
+  if (body.user_type === 'Faculty') {
+    return {
+      userId: 101,
+      status: 'Pending',
+      message: 'Registration received. You can log in after an admin approves your account.',
+    };
+  }
+  if (mockAccounts.some((a) => a.user.student_no === body.student_no)) {
+    throw apiError(409, 'This student ID is already registered');
+  }
+  return { userId: 100, status: 'Active', message: 'Registration complete. Your account is active.' };
+}
+
 // One function for each route we have a sample answer for.
 const mockAnswers = {
   'GET /auth/options': () => ({
@@ -103,6 +122,7 @@ const mockAnswers = {
     interests: mockInterests,
   }),
   'POST /auth/login': mockLogin,
+  'POST /auth/register': mockRegister,
 };
 
 // Finds the sample answer of a route. api() in common.js calls this.

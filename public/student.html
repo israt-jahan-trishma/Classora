@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student portal - Classora</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="wordmark">Classora</span>
+    <span class="portal-name">Student portal</span>
+    <div class="topbar-right">
+      <span class="user-name" id="user-name"></span>
+      <span class="user-role" id="user-role"></span>
+      <button class="btn btn-small" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <script src="/js/mock.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    const user = guard('Student');
+    if (user) {
+      showUser(user);
+    }
+  </script>
+</body>
+</html>
