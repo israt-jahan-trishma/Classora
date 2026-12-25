@@ -2,24 +2,25 @@
 // database view v_slot, so this file can be deleted when the real route is ready.
 
 const periods = [
-  { period_no: 1, start_time: '08:00', end_time: '08:50' },
-  { period_no: 2, start_time: '08:55', end_time: '09:45' },
-  { period_no: 3, start_time: '09:50', end_time: '10:40' },
-  { period_no: 4, start_time: '11:05', end_time: '11:55' },
-  { period_no: 5, start_time: '12:00', end_time: '12:50' },
-  { period_no: 6, start_time: '12:55', end_time: '13:45' },
-  { period_no: 7, start_time: '14:30', end_time: '15:20' },
-  { period_no: 8, start_time: '15:25', end_time: '16:15' },
+  { period_no: 1, start_time: '09:00', end_time: '10:00' },
+  { period_no: 2, start_time: '10:00', end_time: '11:00' },
+  { period_no: 3, start_time: '11:00', end_time: '12:00' },
+  { period_no: 4, start_time: '12:00', end_time: '13:00' },
+  { period_no: 5, start_time: '13:00', end_time: '14:00' },
+  { period_no: 6, start_time: '14:00', end_time: '15:00' },
+  { period_no: 7, start_time: '15:00', end_time: '16:00' },
+  { period_no: 8, start_time: '16:00', end_time: '17:00' },
 ];
 
 const theory = { course_type: 'Theory', group_name: null, period_count: 1 };
+// a lab takes 3 hours, the networks lab only 2
 const lab = { course_type: 'Lab', group_name: 'A1', period_count: 3 };
 
 const networks = { ...theory, course_code: 'CSE-311', faculty_name: 'Sharmin Akter', room_no: '302' };
 const systems = { ...theory, course_code: 'CSE-313', faculty_name: 'Kamal Hossain', room_no: '304' };
 const database = { ...theory, course_code: 'CSE-315', faculty_name: 'Tanvir Ahmed', room_no: '302' };
 const software = { ...theory, course_code: 'CSE-317', faculty_name: 'Nusrat Jahan', room_no: '304' };
-const networksLab = { ...lab, course_code: 'CSE-312', faculty_name: 'Sharmin Akter', room_no: '501' };
+const networksLab = { ...lab, period_count: 2, course_code: 'CSE-312', faculty_name: 'Sharmin Akter', room_no: '501' };
 const databaseLab = { ...lab, course_code: 'CSE-316', faculty_name: 'Tanvir Ahmed', room_no: '502' };
 const softwareLab = { ...lab, course_code: 'CSE-318', faculty_name: 'Nusrat Jahan', room_no: '502' };
 

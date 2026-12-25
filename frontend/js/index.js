@@ -1,9 +1,8 @@
 const nowLine = document.getElementById('now');
 
-// the class day in minutes: 08:00 to 16:15, the hour line goes on to 17:00
-const START = 8 * 60;
-const END = 16 * 60 + 15;
-const LINE_END = 17 * 60;
+// the class day in minutes: 09:00 to 17:00
+const START = 9 * 60;
+const END = 17 * 60;
 
 // Gives the time of Dhaka, even if the computer has another time zone.
 function getDhakaTime() {
@@ -16,12 +15,12 @@ function getStatus(day, minutes) {
     return 'Weekend. Classes start again on Sunday at 09:00.';
   }
   if (minutes < START) {
-    return 'Classes start today at 08:00.';
+    return 'Classes start today at 09:00.';
   }
   if (minutes >= END) {
     return 'Classes are over for today.';
   }
-  return 'Class hours are on, until 16:15.';
+  return 'Class hours are on, until 17:00.';
 }
 
 // Shows the clock, the date and the place of the yellow line.
@@ -37,8 +36,8 @@ function showTime(now) {
   });
   document.getElementById('status').textContent = getStatus(day, minutes);
 
-  nowLine.hidden = day === 5 || day === 6 || minutes < START || minutes >= LINE_END;
-  nowLine.style.width = ((minutes - START) / (LINE_END - START)) * 100 + '%';
+  nowLine.hidden = day === 5 || day === 6 || minutes < START || minutes >= END;
+  nowLine.style.width = ((minutes - START) / (END - START)) * 100 + '%';
 }
 
 showTime(getDhakaTime());

@@ -29,7 +29,7 @@ function addLine(cell, text, className) {
   cell.append(line);
 }
 
-// Makes the top row: P1 08:00-08:50, P2 08:55-09:45 ...
+// Makes the top row: P1 09:00-10:00, P2 10:00-11:00 ...
 function showPeriods(periods) {
   const row = document.getElementById('periods').insertRow();
   row.append(document.createElement('th')); // empty corner over the days
