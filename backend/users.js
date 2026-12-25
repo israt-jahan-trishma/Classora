@@ -1,8 +1,5 @@
-// All SQL about accounts is in this file.
 const db = require('./db');
 
-// One row with everything we show about a user.
-// LEFT JOIN is used because a student has no row in faculty or admin, and so on.
 const selectUser = `
   SELECT u.user_id, u.first_name, u.last_name, u.email, u.password_hash,
          u.user_type, u.account_status,
@@ -70,8 +67,7 @@ function findPendingFaculty() {
      ORDER BY u.created_at`);
 }
 
-// Makes a waiting faculty account active and remembers which admin did it.
-// Returns false if this user is not a waiting faculty.
+
 function approveFaculty(userId, adminId) {
   return db.transaction(async (connection) => {
     const result = await connection.q(

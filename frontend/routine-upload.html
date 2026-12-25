@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload routine - Classora</title>
+  <link rel="stylesheet" href="/css/routine-upload.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">Classora</span>
+    <span id="portal"></span>
+    <button id="logout">Log out</button>
+  </header>
+
+  <div class="layout">
+    <nav id="menu"></nav>
+
+    <main>
+      <h1>Upload routine</h1>
+      <p class="subtitle">Give the Excel file of the semester. Check it first, then save it.</p>
+
+      <form>
+        <div>
+          <label for="semester_name">Semester</label>
+          <input id="semester_name" name="semester_name" maxlength="30" placeholder="Fall 2026" required>
+        </div>
+        <div>
+          <label for="start_date">First day</label>
+          <input type="date" id="start_date" name="start_date" required>
+        </div>
+        <div>
+          <label for="end_date">Last day</label>
+          <input type="date" id="end_date" name="end_date" required>
+        </div>
+        <div class="wide">
+          <label for="file">Excel file (.xlsx)</label>
+          <input type="file" id="file" name="file" accept=".xlsx,.xls" required>
+        </div>
+        <p class="wide note">Saving replaces the routine that this semester has now.</p>
+        <div class="wide buttons">
+          <button id="check">Check file</button>
+          <button id="save" type="button" disabled>Save routine</button>
+        </div>
+      </form>
+
+      <p id="message" role="status" hidden></p>
+
+      <section id="result" hidden>
+        <h2>Classes that need attention</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr><th>Cell</th><th>Day</th><th>Section</th><th>Course</th><th>Result</th><th>Reason</th></tr>
+            </thead>
+            <tbody id="problems"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/routine-upload.js"></script>
+</body>
+</html>

@@ -9,27 +9,34 @@
 <body>
   <header>
     <span class="wordmark">Classora</span>
-    <span class="role">Faculty</span>
+    <span>Faculty portal</span>
     <button id="logout">Log out</button>
   </header>
 
-  <main>
-    <h1 id="name"></h1>
-    <table>
-      <tr>
-        <th>Designation</th>
-        <td id="designation"></td>
-      </tr>
-      <tr>
-        <th>Email</th>
-        <td id="email"></td>
-      </tr>
-      <tr>
-        <th>Department</th>
-        <td id="dept_code"></td>
-      </tr>
-    </table>
-  </main>
+  <div class="layout">
+    <nav>
+      <a href="/faculty.html" aria-current="page">My profile</a>
+      <a href="/routine-upload.html">Upload routine</a>
+    </nav>
+
+    <main>
+      <h1 id="name"></h1>
+      <table>
+        <tr>
+          <th>Designation</th>
+          <td id="designation"></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td id="email"></td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td id="dept_code"></td>
+        </tr>
+      </table>
+    </main>
+  </div>
 
   <script src="/js/faculty.js"></script>
 </body>
