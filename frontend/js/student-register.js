@@ -32,4 +32,21 @@ async function register(event) {
   button.disabled = false;
 }
 
+// Fills the group list, like "CSE-22 (L3T1) · Section A · Group A1".
+async function loadList() {
+  try {
+    const response = await fetch('/api/auth/options');
+    const { groups } = await response.json();
+    groups.forEach((item) => {
+      const batch = `${item.dept_code}-${item.batch_no} (L${item.level}T${item.term})`;
+      const text = `${batch} · Section ${item.section_name} · Group ${item.group_name}`;
+      form.group_id.add(new Option(text, item.group_id));
+    });
+  } catch {
+    message.textContent = 'Could not load the list, please refresh the page';
+    message.hidden = false;
+  }
+}
+
 form.addEventListener('submit', register);
+loadList();

@@ -1,58 +1,62 @@
-// Keeps the accounts in backend/data/users.json until we have the MySQL database.
-const fs = require('fs');
-const path = require('path');
-const bcrypt = require('bcryptjs');
+// All SQL about accounts is in this file.
+const db = require('./db');
 
-const dataFolder = path.join(__dirname, 'data');
-const usersFile = path.join(dataFolder, 'users.json');
-
-// Returns all accounts as a list.
-function readUsers() {
-  if (!fs.existsSync(usersFile)) {
-    return [];
-  }
-  return JSON.parse(fs.readFileSync(usersFile, 'utf8'));
-}
-
-// Gives the new account an id and saves it in the file.
-function addUser(user) {
-  const users = readUsers();
-  const lastId = users.length > 0 ? users[users.length - 1].user_id : 0;
-  const newUser = { user_id: lastId + 1, ...user };
-
-  users.push(newUser);
-  fs.mkdirSync(dataFolder, { recursive: true });
-  fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
-  return newUser;
-}
+// One row with everything we show about a user.
+// LEFT JOIN is used because a student has no row in faculty or admin, and so on.
+const selectUser = `
+  SELECT u.user_id, u.first_name, u.last_name, u.email, u.password_hash,
+         u.user_type, u.account_status,
+         s.student_no, g.group_name, sec.section_name AS section,
+         CONCAT(sd.dept_code, '-', b.batch_no, ' (L', b.level, 'T', b.term, ')') AS batch,
+         COALESCE(sd.dept_code, fd.dept_code) AS dept_code,
+         COALESCE(f.designation, a.designation) AS designation
+    FROM app_user u
+    LEFT JOIN student s ON s.user_id = u.user_id
+    LEFT JOIN lab_group g ON g.group_id = s.group_id
+    LEFT JOIN section sec ON sec.section_id = g.section_id
+    LEFT JOIN batch b ON b.batch_id = sec.batch_id
+    LEFT JOIN department sd ON sd.dept_id = b.dept_id
+    LEFT JOIN faculty f ON f.user_id = u.user_id
+    LEFT JOIN department fd ON fd.dept_id = f.dept_id
+    LEFT JOIN admin a ON a.user_id = u.user_id`;
 
 function findByEmail(email) {
-  return readUsers().find((user) => user.email === email);
+  return db.one(`${selectUser} WHERE u.email = ?`, [email]);
 }
 
 function findById(id) {
-  return readUsers().find((user) => user.user_id === id);
+  return db.one(`${selectUser} WHERE u.user_id = ?`, [id]);
 }
 
-function findByStudentNo(studentNo) {
-  return readUsers().find((user) => user.student_no === studentNo);
-}
+// Saves a new account in app_user, and also in student or faculty.
+// It is a transaction, so half an account can never be saved.
+function addUser(user) {
+  return db.transaction(async (connection) => {
+    const result = await connection.q(
+      `INSERT INTO app_user (first_name, last_name, email, password_hash, user_type, account_status)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [user.first_name, user.last_name, user.email, user.password_hash, user.user_type, user.account_status],
+    );
+    const userId = result.insertId;
 
-// Makes the admin account from .env the first time the server starts.
-function createAdmin() {
-  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD || findByEmail(ADMIN_EMAIL.toLowerCase())) {
-    return;
-  }
-  addUser({
-    first_name: 'System',
-    last_name: 'Admin',
-    email: ADMIN_EMAIL.toLowerCase(),
-    password_hash: bcrypt.hashSync(ADMIN_PASSWORD, 10),
-    user_type: 'Admin',
-    account_status: 'Active',
-    designation: 'System Administrator',
+    if (user.user_type === 'Student') {
+      await connection.q('INSERT INTO student (user_id, student_no, group_id) VALUES (?, ?, ?)',
+        [userId, user.student_no, user.group_id]);
+    } else {
+      await connection.q('INSERT INTO faculty (user_id, designation, dept_id) VALUES (?, ?, ?)',
+        [userId, user.designation, user.dept_id]);
+    }
+    if (user.phone) {
+      await connection.q('INSERT INTO user_phone (user_id, phone) VALUES (?, ?)', [userId, user.phone]);
+    }
+    return userId;
   });
 }
 
-module.exports = { addUser, findByEmail, findById, findByStudentNo, createAdmin };
+// Remembers every login try, right or wrong.
+function saveLogin(userId, ipAddress, success) {
+  return db.query('INSERT INTO login_history (user_id, ip_address, success) VALUES (?, ?, ?)',
+    [userId, ipAddress, success]);
+}
+
+module.exports = { findByEmail, findById, addUser, saveLogin };

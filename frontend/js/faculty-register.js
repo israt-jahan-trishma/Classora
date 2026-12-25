@@ -32,4 +32,19 @@ async function register(event) {
   button.disabled = false;
 }
 
+// Fills the department list.
+async function loadList() {
+  try {
+    const response = await fetch('/api/auth/options');
+    const { departments } = await response.json();
+    departments.forEach((item) => {
+      form.dept_id.add(new Option(`${item.dept_code} - ${item.dept_name}`, item.dept_id));
+    });
+  } catch {
+    message.textContent = 'Could not load the list, please refresh the page';
+    message.hidden = false;
+  }
+}
+
 form.addEventListener('submit', register);
+loadList();

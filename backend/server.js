@@ -1,7 +1,7 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
-const users = require('./users');
+const db = require('./db');
 
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET is missing. Copy .env.example to .env and fill it in.');
@@ -15,6 +15,8 @@ const frontendFolder = path.join(__dirname, '..', 'frontend');
 app.use(express.static(frontendFolder));
 app.use(express.json());
 
+app.use('/api', require('./routes/health'));
+app.use('/api/auth', require('./routes/options'));
 app.use('/api/auth', require('./routes/login'));
 app.use('/api/auth', require('./routes/register'));
 
@@ -27,8 +29,18 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong' });
 });
 
-users.createAdmin();
+// Starts the server only if the database answers.
+async function start() {
+  try {
+    await db.query('SELECT 1');
+  } catch (error) {
+    console.error('Could not connect to MySQL:', error.message);
+    console.error('Check that MySQL is running, .env is right, and "npm run setup" was done.');
+    process.exit(1);
+  }
+  app.listen(PORT, () => {
+    console.log(`Classora is running on http://localhost:${PORT}`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`Classora is running on http://localhost:${PORT}`);
-});
+start();
