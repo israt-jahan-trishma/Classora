@@ -1,5 +1,3 @@
-// Starts the Classora web server.
-// For now it only sends the files inside frontend/ to the browser.
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
