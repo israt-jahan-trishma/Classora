@@ -1,9 +1,17 @@
 :root {
-  --ink: #111111;
-  --muted: #6b6b6b;
-  --line: #d4d4d4;
+  --navy: #1b365d;
+  --navy-light: #e8eef6;
+  --ink: #1c2430;
+  --muted: #5b6675;
+  --line: #d5dbe3;
   --paper: #ffffff;
-  --wash: #f5f5f5;
+  --background: #f3f5f8;
+  --green: #1e6b45;
+  --green-light: #e4f2ea;
+  --amber: #855600;
+  --amber-light: #fcf1d8;
+  --red: #a32a2a;
+  --red-light: #fbe9e9;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -14,7 +22,7 @@
 
 body {
   margin: 0;
-  background: var(--wash);
+  background: var(--background);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 14px;
@@ -26,8 +34,8 @@ header {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 20px;
-  background: var(--ink);
+  padding: 12px 24px;
+  background: var(--navy);
   color: var(--paper);
 }
 
@@ -38,63 +46,207 @@ header {
   text-transform: uppercase;
 }
 
-.role {
-  color: var(--line);
-}
-
 /* margin-left: auto pushes Log out to the right end */
 header button {
   margin-left: auto;
   padding: 4px 12px;
-  border: 1px solid var(--paper);
   background: none;
+  border: 1px solid var(--paper);
   color: var(--paper);
   font: inherit;
   cursor: pointer;
 }
 
-/* ---------- Account details ---------- */
+header button:hover {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* ---------- Menu on the left, page on the right ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: calc(100vh - 56px);
+}
+
+nav {
+  padding: 16px 0;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+
+nav a {
+  display: block;
+  padding: 10px 20px;
+  border-left: 4px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--background);
+}
+
+/* the page we are on now */
+nav a[aria-current] {
+  background: var(--navy-light);
+  border-left-color: var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+}
+
 main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 32px 20px;
+  padding: 28px 32px;
 }
 
 h1 {
-  margin: 0 0 20px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--ink);
+  margin: 0;
+  color: var(--navy);
   font-family: var(--serif);
   font-size: 26px;
   line-height: 1.25;
 }
 
-table {
-  width: 100%;
+#admin-info {
+  margin: 4px 0 24px;
+  color: var(--muted);
+}
+
+/* ---------- Number boxes ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  padding: 16px;
   background: var(--paper);
   border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stat span {
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-variant-numeric: lining-nums;
+}
+
+a.stat:hover {
+  background: var(--navy-light);
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  margin-bottom: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.panel-head a {
+  color: var(--navy);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.two-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 0 24px;
+}
+
+/* ---------- Tables ---------- */
+/* a wide table scrolls inside this box */
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
   border-collapse: collapse;
 }
 
 th,
 td {
-  padding: 10px 16px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  white-space: nowrap;
 }
 
 th {
-  width: 160px;
-  color: var(--muted);
+  background: var(--navy-light);
+  color: var(--navy);
+  font-size: 13px;
   font-weight: 600;
 }
 
-.link {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 8px 16px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
+td.empty {
+  color: var(--muted);
+}
+
+/* ---------- Status labels ---------- */
+.badge {
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active,
+.successful {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.pending {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+
+.failed {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+/* ---------- Phones: the menu goes on top ---------- */
+@media (max-width: 759px) {
+  .layout {
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    padding: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
 }

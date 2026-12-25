@@ -9,31 +9,41 @@
 <body>
   <header>
     <span class="wordmark">Classora</span>
-    <a href="/admin.html">Back to admin</a>
+    <span class="portal">Admin portal</span>
+    <button id="logout">Log out</button>
   </header>
 
-  <main>
-    <h1>Faculty</h1>
-    <p id="message" role="status">Loading...</p>
-    <div class="table-box" hidden>
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Designation</th>
-            <th>Department</th>
-            <th>Status</th>
-            <th>Approved</th>
-            <th>Registered</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </main>
+  <div class="layout">
+    <nav>
+      <a href="/admin.html">Dashboard</a>
+      <a href="/faculty-approval.html">Faculty approval</a>
+      <a href="/faculty-list.html" aria-current="page">All faculty</a>
+      <a href="/student-list.html">All students</a>
+    </nav>
+
+    <main>
+      <h1>Faculty</h1>
+      <p id="message" role="status">Loading...</p>
+      <div class="table-box" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Designation</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Approved</th>
+              <th>Registered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
 
   <script src="/js/faculty-list.js"></script>
 </body>

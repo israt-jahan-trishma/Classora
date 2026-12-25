@@ -3,33 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin portal - Classora</title>
+  <title>Admin dashboard - Classora</title>
   <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
   <header>
     <span class="wordmark">Classora</span>
-    <span class="role">Admin</span>
+    <span class="portal">Admin portal</span>
     <button id="logout">Log out</button>
   </header>
 
-  <main>
-    <h1 id="name"></h1>
-    <table>
-      <tr>
-        <th>Designation</th>
-        <td id="designation"></td>
-      </tr>
-      <tr>
-        <th>Email</th>
-        <td id="email"></td>
-      </tr>
-    </table>
+  <div class="layout">
+    <nav>
+      <a href="/admin.html" aria-current="page">Dashboard</a>
+      <a href="/faculty-approval.html">Faculty approval</a>
+      <a href="/faculty-list.html">All faculty</a>
+      <a href="/student-list.html">All students</a>
+    </nav>
 
-    <a class="link" href="/faculty-approval.html">Faculty approval</a>
-    <a class="link" href="/faculty-list.html">All faculty</a>
-    <a class="link" href="/student-list.html">All students</a>
-  </main>
+    <main>
+      <h1>Dashboard</h1>
+      <p id="admin-info" role="status">Loading...</p>
+
+      <section class="stats">
+        <a class="stat" href="/student-list.html"><span>Students</span><strong id="students">-</strong></a>
+        <a class="stat" href="/faculty-list.html"><span>Faculty</span><strong id="faculty">-</strong></a>
+        <a class="stat" href="/faculty-approval.html"><span>Pending faculty</span><strong id="pending">-</strong></a>
+        <div class="stat"><span>Departments</span><strong id="departments">-</strong></div>
+        <div class="stat"><span>Sections</span><strong id="sections">-</strong></div>
+        <div class="stat"><span>Weekly classes</span><strong id="classes">-</strong></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Faculty waiting for approval</h2>
+          <a href="/faculty-approval.html">Review</a>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Designation</th><th>Department</th><th>Registered</th></tr>
+            </thead>
+            <tbody id="pending-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="two-panels">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>New registrations</h2>
+          </div>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Role</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody id="registration-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent logins</h2>
+          </div>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Role</th><th>Result</th><th>Time</th></tr>
+              </thead>
+              <tbody id="login-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
 
   <script src="/js/admin.js"></script>
 </body>

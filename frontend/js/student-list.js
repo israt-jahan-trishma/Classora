@@ -19,6 +19,14 @@ async function send(path, method = 'GET') {
   return answer;
 }
 
+// Makes a coloured label for a status like "Active".
+function makeBadge(status) {
+  const badge = document.createElement('span');
+  badge.className = 'badge ' + status.toLowerCase();
+  badge.textContent = status;
+  return badge;
+}
+
 // Makes one table row with all details and a Delete button at the end.
 function makeRow(student) {
   const row = document.createElement('tr');
@@ -31,11 +39,11 @@ function makeRow(student) {
     `${student.dept_code}-${student.batch_no} (L${student.level}T${student.term})`,
     student.section_name,
     student.group_name,
-    student.account_status,
+    makeBadge(student.account_status),
     student.created_at.slice(0, 16),
   ];
-  details.forEach((text) => {
-    row.insertCell().textContent = text;
+  details.forEach((detail) => {
+    row.insertCell().append(detail);
   });
 
   const button = document.createElement('button');
@@ -70,4 +78,11 @@ async function remove(userId, name) {
   }
 }
 
+// Forgets the login and goes back to the login page.
+function logout() {
+  localStorage.removeItem('token');
+  location.href = '/index.html';
+}
+
+document.getElementById('logout').addEventListener('click', logout);
 loadList();

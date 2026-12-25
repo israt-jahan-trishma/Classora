@@ -19,6 +19,7 @@ app.use('/api', require('./routes/health'));
 app.use('/api/auth', require('./routes/options'));
 app.use('/api/auth', require('./routes/login'));
 app.use('/api/auth', require('./routes/register'));
+app.use('/api/admin', require('./routes/dashboard'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/admin', require('./routes/user-list'));
 

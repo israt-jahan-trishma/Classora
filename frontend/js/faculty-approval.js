@@ -60,4 +60,11 @@ async function approve(userId, name, button) {
   }
 }
 
+// Forgets the login and goes back to the login page.
+function logout() {
+  localStorage.removeItem('token');
+  location.href = '/index.html';
+}
+
+document.getElementById('logout').addEventListener('click', logout);
 loadList();
