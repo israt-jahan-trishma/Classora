@@ -13,7 +13,7 @@ function getDhakaTime() {
 // Says in words which part of the day it is.
 function getStatus(day, minutes) {
   if (day === 5 || day === 6) {
-    return 'Weekend. Classes start again on Sunday at 08:00.';
+    return 'Weekend. Classes start again on Sunday at 09:00.';
   }
   if (minutes < START) {
     return 'Classes start today at 08:00.';

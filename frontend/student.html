@@ -9,39 +9,46 @@
 <body>
   <header>
     <span class="wordmark">Classora</span>
-    <span class="role">Student</span>
+    <span>Student portal</span>
     <button id="logout">Log out</button>
   </header>
 
-  <main>
-    <h1 id="name"></h1>
-    <table>
-      <tr>
-        <th>Student ID</th>
-        <td id="student_no"></td>
-      </tr>
-      <tr>
-        <th>Email</th>
-        <td id="email"></td>
-      </tr>
-      <tr>
-        <th>Department</th>
-        <td id="dept_code"></td>
-      </tr>
-      <tr>
-        <th>Batch</th>
-        <td id="batch"></td>
-      </tr>
-      <tr>
-        <th>Section</th>
-        <td id="section"></td>
-      </tr>
-      <tr>
-        <th>Lab group</th>
-        <td id="group_name"></td>
-      </tr>
-    </table>
-  </main>
+  <div class="layout">
+    <nav>
+      <a href="/student.html" aria-current="page">My profile</a>
+      <a href="/student-routine.html">Weekly routine</a>
+    </nav>
+
+    <main>
+      <h1 id="name"></h1>
+      <table>
+        <tr>
+          <th>Student ID</th>
+          <td id="student_no"></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td id="email"></td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td id="dept_code"></td>
+        </tr>
+        <tr>
+          <th>Batch</th>
+          <td id="batch"></td>
+        </tr>
+        <tr>
+          <th>Section</th>
+          <td id="section"></td>
+        </tr>
+        <tr>
+          <th>Lab group</th>
+          <td id="group_name"></td>
+        </tr>
+      </table>
+    </main>
+  </div>
 
   <script src="/js/student.js"></script>
 </body>

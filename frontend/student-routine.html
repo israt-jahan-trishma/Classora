@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly routine - Classora</title>
+  <link rel="stylesheet" href="/css/student-routine.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">Classora</span>
+    <span>Student portal</span>
+    <button id="logout">Log out</button>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <a href="/student.html">My profile</a>
+      <a href="/student-routine.html" aria-current="page">Weekly routine</a>
+    </nav>
+
+    <main>
+      <div class="page-head">
+        <h1>Weekly routine</h1>
+        <button id="print">Print</button>
+      </div>
+      <p id="info"></p>
+      <p class="notice">This is a sample routine. Your own classes will come from the database later.</p>
+
+      <div class="table-box">
+        <table>
+          <thead id="periods"></thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/sample-routine.js"></script>
+  <script src="/js/student-routine.js"></script>
+</body>
+</html>

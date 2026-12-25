@@ -28,7 +28,7 @@ header {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 20px;
+  padding: 12px 24px;
   background: var(--navy);
   color: var(--paper);
 }
@@ -40,16 +40,12 @@ header {
   text-transform: uppercase;
 }
 
-.role {
-  color: var(--line);
-}
-
 /* margin-left: auto pushes Log out to the right end */
 header button {
   margin-left: auto;
   padding: 4px 12px;
-  border: 1px solid var(--paper);
   background: none;
+  border: 1px solid var(--paper);
   color: var(--paper);
   font: inherit;
   cursor: pointer;
@@ -60,17 +56,46 @@ header button:hover {
   color: var(--navy);
 }
 
-/* ---------- Account details ---------- */
-main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 32px 20px;
+/* ---------- Menu on the left, page on the right ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: calc(100vh - 56px);
 }
 
+nav {
+  padding: 16px 0;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+
+nav a {
+  display: block;
+  padding: 10px 20px;
+  border-left: 4px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--background);
+}
+
+/* the page we are on now */
+nav a[aria-current] {
+  background: var(--navy-light);
+  border-left-color: var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+main {
+  padding: 28px 32px;
+}
+
+/* ---------- Account details ---------- */
 h1 {
   margin: 0 0 20px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--navy);
   color: var(--navy);
   font-family: var(--serif);
   font-size: 26px;
@@ -79,6 +104,7 @@ h1 {
 
 table {
   width: 100%;
+  max-width: 800px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-collapse: collapse;
@@ -96,4 +122,22 @@ th {
   background: var(--navy-light);
   color: var(--navy);
   font-weight: 600;
+}
+
+/* ---------- Phones: the menu goes on top ---------- */
+@media (max-width: 759px) {
+  .layout {
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    padding: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  main {
+    padding: 20px 16px;
+  }
 }
