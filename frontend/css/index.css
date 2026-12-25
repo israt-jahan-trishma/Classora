@@ -2,11 +2,14 @@
 
 :root {
   --navy: #1b365d;
+  --navy-line: #48658c;
+  --navy-light: #e8eef6;
   --ink: #1c2430;
   --muted: #5b6675;
   --line: #d5dbe3;
   --paper: #ffffff;
   --background: #f3f5f8;
+  --amber-light: #fcf1d8;
   --red: #a32a2a;
   --red-light: #fbe9e9;
   --serif: Georgia, "Times New Roman", serif;
@@ -17,10 +20,10 @@
   box-sizing: border-box;
 }
 
-/* two equal columns */
+/* the routine needs more room than the form */
 body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3fr 2fr;
   min-height: 100vh;
   margin: 0;
   background: var(--background);
@@ -60,22 +63,64 @@ h1 {
 }
 
 .tagline {
-  margin: 12px 0 24px;
+  margin: 12px 0 32px;
   color: var(--line);
   font-family: var(--serif);
   font-size: 16px;
   font-style: italic;
 }
 
-.features {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* sample routine: days as rows, class times as columns */
+.routine {
+  width: 100%;
+  max-width: 680px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
 }
 
-.features li {
-  padding: 10px 0;
-  border-top: 1px solid var(--muted);
+.routine caption {
+  padding-bottom: 8px;
+  color: var(--line);
+  text-align: left;
+}
+
+.routine th {
+  color: var(--line);
+  font-weight: 400;
+}
+
+.routine tbody td {
+  height: 40px;
+  border: 1px solid var(--navy-line);
+  text-align: center;
+}
+
+.routine .class {
+  background: var(--navy-light);
+  color: var(--navy);
+}
+
+.routine .lab {
+  background: var(--navy-line);
+}
+
+/* a class that was changed this week */
+.changed {
+  background: var(--amber-light);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--line);
+  font-size: 12px;
+}
+
+.note span {
+  margin-right: 8px;
+  padding: 2px 8px;
 }
 
 .university {
@@ -164,7 +209,8 @@ a {
     padding: 28px 20px;
   }
 
-  .features,
+  .routine,
+  .note,
   .university {
     display: none;
   }

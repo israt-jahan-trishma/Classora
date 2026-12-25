@@ -12,12 +12,55 @@
     <div>
       <h1>Intelligent Academic Scheduling &amp; Productivity System</h1>
       <p class="tagline">Your Campus. Your Time. Your Flow.</p>
-      <ul class="features">
-        <li>Your own class routine, always up to date</li>
-        <li>Room, teacher and section conflicts are blocked</li>
-        <li>A notification for every change</li>
-        <li>Reminders and ideas for your free time</li>
-      </ul>
+
+      <table class="routine">
+        <caption>A sample week</caption>
+        <thead>
+          <tr><td></td><th>08:00</th><th>08:55</th><th>09:50</th><th>11:05</th><th>12:00</th><th>12:55</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Sun</th>
+            <td class="class">CSE-315</td>
+            <td class="class">CSE-311</td>
+            <td class="class">CSE-313</td>
+            <td class="lab" colspan="3">CSE-316 Lab</td>
+          </tr>
+          <tr>
+            <th>Mon</th>
+            <td class="class">CSE-317</td>
+            <td class="class">CSE-315</td>
+            <td></td>
+            <td class="class">CSE-311</td>
+            <td class="changed">CSE-313</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Tue</th>
+            <td class="lab" colspan="3">CSE-312 Lab</td>
+            <td class="class">CSE-317</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <th>Wed</th>
+            <td class="class">CSE-313</td>
+            <td></td>
+            <td class="class">CSE-315</td>
+            <td class="lab" colspan="3">CSE-318 Lab</td>
+          </tr>
+          <tr>
+            <th>Thu</th>
+            <td class="class">CSE-311</td>
+            <td class="class">CSE-317</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note"><span class="changed">CSE-313</span> Room changed. Students get a notification at once.</p>
     </div>
     <div class="university">Bangladesh Army International University of Science and Technology</div>
   </section>
