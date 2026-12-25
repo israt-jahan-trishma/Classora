@@ -119,6 +119,13 @@ select:focus {
   outline: 1px solid var(--ink);
 }
 
+#message {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  font-weight: 600;
+}
+
 button {
   padding: 9px 16px;
   background: var(--ink);

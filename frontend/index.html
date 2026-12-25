@@ -26,8 +26,7 @@
     <div class="box">
       <h2>Log in</h2>
 
-      <!-- method="dialog": the browser checks the fields but sends nothing, there is no login API yet -->
-      <form method="dialog">
+      <form method="post">
         <div class="field">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" autocomplete="username" required>
@@ -36,30 +35,14 @@
           <label for="password">Password</label>
           <input type="password" id="password" name="password" autocomplete="current-password" required>
         </div>
+        <p id="message" role="alert" hidden></p>
         <button>Log in</button>
       </form>
 
       <p>No account yet? <a href="/student-register.html">Register</a></p>
-
-      <h3>Demo accounts</h3>
-      <table>
-        <tr>
-          <th>Student</th>
-          <td>Israt Jahan Trishma</td>
-          <td><a href="/student.html">Open</a></td>
-        </tr>
-        <tr>
-          <th>Faculty</th>
-          <td>Tanvir Ahmed</td>
-          <td><a href="/faculty.html">Open</a></td>
-        </tr>
-        <tr>
-          <th>Admin</th>
-          <td>System Admin</td>
-          <td><a href="/admin.html">Open</a></td>
-        </tr>
-      </table>
     </div>
   </main>
+
+  <script src="/js/index.js"></script>
 </body>
 </html>

@@ -20,8 +20,8 @@
     <h1>Faculty registration</h1>
     <p class="notice">You can log in only after an admin approves your account.</p>
 
-  
-    <form method="dialog">
+
+    <form method="post">
       <div>
         <label for="first_name">First name</label>
         <input id="first_name" name="first_name" maxlength="50" required>
@@ -65,10 +65,13 @@
           <option value="6">ENG - English</option>
         </select>
       </div>
+      <p id="message" class="wide" role="alert" hidden></p>
       <button class="wide">Create faculty account</button>
     </form>
 
     <p>Already have an account? <a href="/index.html">Log in</a></p>
   </main>
+
+  <script src="/js/faculty-register.js"></script>
 </body>
 </html>

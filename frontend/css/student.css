@@ -43,12 +43,14 @@ header {
 }
 
 /* margin-left: auto pushes Log out to the right end */
-header a {
+header button {
   margin-left: auto;
   padding: 4px 12px;
   border: 1px solid var(--paper);
+  background: none;
   color: var(--paper);
-  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* ---------- Account details ---------- */
