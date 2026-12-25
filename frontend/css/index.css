@@ -1,15 +1,11 @@
-/* First page: a sample routine, with Log in and Sign up in the top right corner */
+/* First page: a big clock with the class day under it */
 
 :root {
   --navy: #1b365d;
-  --navy-light: #e8eef6;
-  --ink: #1c2430;
-  --muted: #5b6675;
-  --line: #d5dbe3;
+  --navy-line: #48658c;
   --paper: #ffffff;
-  --background: #f3f5f8;
-  --amber: #855600;
-  --amber-light: #fcf1d8;
+  --soft: #d5dbe3;
+  --amber: #f0c36a;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -18,19 +14,18 @@
   box-sizing: border-box;
 }
 
+/* the clock takes all the free height */
 body {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 100vh;
   margin: 0;
-  background: var(--background);
-  color: var(--ink);
+  padding: 0 48px;
+  background: var(--navy);
+  color: var(--paper);
   font-family: var(--sans);
   font-size: 14px;
   line-height: 1.5;
-}
-
-header a {
-  padding: 7px 18px;
-  border: 1px solid var(--paper);
-  text-decoration: none;
 }
 
 /* ---------- Top bar ---------- */
@@ -38,9 +33,7 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 48px;
-  background: var(--navy);
-  color: var(--paper);
+  padding: 16px 0;
 }
 
 .wordmark {
@@ -48,6 +41,12 @@ header {
   font-size: 18px;
   letter-spacing: 4px;
   text-transform: uppercase;
+}
+
+header a {
+  padding: 7px 18px;
+  border: 1px solid var(--paper);
+  text-decoration: none;
 }
 
 /* margin-left: auto pushes both buttons to the right corner */
@@ -61,120 +60,82 @@ header {
   color: var(--navy);
 }
 
-/* ---------- Heading ---------- */
-/* the space at the bottom is where the routine comes up */
-.intro {
-  padding: 40px 48px 120px;
-  background: var(--navy);
-  color: var(--paper);
-}
-
-h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 42px;
-  line-height: 1.2;
-}
-
-.intro p {
-  margin: 12px 0 0;
-  color: var(--line);
-  font-size: 16px;
-}
-
-/* ---------- Routine ---------- */
-/* the minus margin lifts the white sheet over the navy part */
+/* ---------- Clock ---------- */
 main {
-  margin-top: -80px;
-  padding: 0 48px;
+  align-self: center;
+  padding: 24px 0;
 }
 
-.sheet {
-  padding: 20px 24px 24px;
-  overflow-x: auto;
-  background: var(--paper);
-  border: 1px solid var(--line);
-}
-
-table {
-  width: 100%;
-  min-width: 760px;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-caption {
-  padding-bottom: 12px;
-  color: var(--muted);
-  text-align: left;
-}
-
-th {
-  padding: 6px 8px;
-  color: var(--navy);
-  font-weight: 600;
-  text-align: left;
-}
-
-/* the column of the days */
-thead td {
-  width: 80px;
-}
-
-tbody th {
-  font-family: var(--serif);
+#date {
+  margin: 0;
+  color: var(--soft);
   font-size: 18px;
 }
 
-tbody td {
-  height: 62px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  font-size: 12px;
+/* the size follows the width of the screen, all digits are equally wide */
+.clock {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(110px, 22vw, 300px);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
 }
 
-b {
-  display: block;
-  font-size: 14px;
-}
-
-.class {
-  background: var(--navy-light);
-  color: var(--navy);
-}
-
-.lab {
-  background: var(--navy);
-  color: var(--paper);
-}
-
-.free {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.changed {
-  background: var(--amber-light);
+#seconds {
+  margin-left: 16px;
   color: var(--amber);
+  font-size: 20%;
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---------- Class day ---------- */
+#status {
+  margin: 0 0 12px;
+}
+
+.hours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border-top: 1px solid var(--navy-line);
+}
+
+.hours span {
+  padding: 10px 0 0 8px;
+  border-left: 1px solid var(--navy-line);
+  color: var(--soft);
+}
+
+/* the part of the day that is over, it ends at the time now */
+#now {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 18px;
+  border-top: 3px solid var(--amber);
+  border-right: 3px solid var(--amber);
 }
 
 footer {
-  padding: 20px 48px;
-  color: var(--muted);
+  padding: 28px 0 20px;
+  color: var(--soft);
   font-size: 12px;
 }
 
 /* ---------- Phones ---------- */
 @media (max-width: 759px) {
-  header,
-  .intro,
-  main,
-  footer {
-    padding-left: 16px;
-    padding-right: 16px;
+  body {
+    padding: 0 16px;
   }
 
   h1 {
-    font-size: 30px;
+    font-size: 22px;
   }
 }

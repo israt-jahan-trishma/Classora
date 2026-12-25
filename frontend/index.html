@@ -13,63 +13,23 @@
     <a class="signup" href="/student-register.html">Sign up</a>
   </header>
 
-  <section class="intro">
-    <h1>Your Campus. Your Time. Your Flow.</h1>
-    <p>Intelligent Academic Scheduling &amp; Productivity System</p>
-  </section>
-
   <main>
-    <div class="sheet">
-      <table>
-        <caption>A sample week: CSE-22, Section A</caption>
-        <thead>
-          <tr><td></td><th>08:00</th><th>08:55</th><th>09:50</th><th>11:05</th><th>12:00</th><th>12:55</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Sun</th>
-            <td class="class"><b>CSE-315</b> Room 302</td>
-            <td class="class"><b>CSE-311</b> Room 302</td>
-            <td class="class"><b>CSE-313</b> Room 304</td>
-            <td class="lab" colspan="3"><b>CSE-316</b> Database Lab</td>
-          </tr>
-          <tr>
-            <th>Mon</th>
-            <td class="class"><b>CSE-317</b> Room 304</td>
-            <td class="class"><b>CSE-315</b> Room 302</td>
-            <td class="free">Free 80 min</td>
-            <td class="class"><b>CSE-311</b> Room 302</td>
-            <td class="changed"><b>CSE-313</b> <s>Room 304</s> Room 405</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th>Tue</th>
-            <td class="lab" colspan="3"><b>CSE-312</b> Network Lab</td>
-            <td class="class"><b>CSE-317</b> Room 304</td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <th>Wed</th>
-            <td class="class"><b>CSE-313</b> Room 304</td>
-            <td class="free">Free 60 min</td>
-            <td class="class"><b>CSE-315</b> Room 302</td>
-            <td class="lab" colspan="3"><b>CSE-318</b> Software Lab</td>
-          </tr>
-          <tr>
-            <th>Thu</th>
-            <td class="class"><b>CSE-311</b> Room 302</td>
-            <td class="class"><b>CSE-317</b> Room 304</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <p id="date"></p>
+    <p class="clock"><span id="time">--:--</span><span id="seconds"></span></p>
+    <h1>Your Campus. Your Time. Your Flow.</h1>
   </main>
 
+  <section class="day">
+    <p id="status"></p>
+    <!-- one box for each hour, 08:00 to 17:00 -->
+    <div class="hours">
+      <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+      <div id="now" hidden></div>
+    </div>
+  </section>
+
   <footer>Bangladesh Army International University of Science and Technology</footer>
+
+  <script src="/js/index.js"></script>
 </body>
 </html>
