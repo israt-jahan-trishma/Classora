@@ -1,4 +1,3 @@
-const loginBox = document.getElementById('login-box');
 const form = document.querySelector('form');
 const button = form.querySelector('button');
 const message = document.getElementById('message');
@@ -30,11 +29,4 @@ async function login(event) {
   button.disabled = false;
 }
 
-document.getElementById('open-login').addEventListener('click', () => loginBox.showModal());
-document.getElementById('close-login').addEventListener('click', () => loginBox.close());
 form.addEventListener('submit', login);
-
-// the Log in link of the registration pages opens the box at once
-if (location.hash === '#login') {
-  loginBox.showModal();
-}

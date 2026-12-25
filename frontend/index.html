@@ -9,7 +9,7 @@
 <body>
   <header>
     <span class="wordmark">Classora</span>
-    <button id="open-login">Log in</button>
+    <a class="login" href="/login.html">Log in</a>
     <a class="signup" href="/student-register.html">Sign up</a>
   </header>
 
@@ -71,25 +71,5 @@
   </main>
 
   <footer>Bangladesh Army International University of Science and Technology</footer>
-
-  <dialog id="login-box" aria-labelledby="login-title">
-    <button id="close-login">Close</button>
-    <h2 id="login-title">Log in</h2>
-
-    <form method="post">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="username" autofocus required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" autocomplete="current-password" required>
-
-      <p id="message" role="alert" hidden></p>
-      <button>Log in</button>
-    </form>
-
-    <p>No account yet? <a href="/student-register.html">Sign up</a></p>
-  </dialog>
-
-  <script src="/js/index.js"></script>
 </body>
 </html>
