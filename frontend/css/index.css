@@ -1,14 +1,14 @@
-/* Login page: navy panel on the left, login form on the right */
+/* First page: a sample routine, with Log in and Sign up in the top right corner */
 
 :root {
   --navy: #1b365d;
-  --navy-line: #48658c;
   --navy-light: #e8eef6;
   --ink: #1c2430;
   --muted: #5b6675;
   --line: #d5dbe3;
   --paper: #ffffff;
   --background: #f3f5f8;
+  --amber: #855600;
   --amber-light: #fcf1d8;
   --red: #a32a2a;
   --red-light: #fbe9e9;
@@ -20,11 +20,7 @@
   box-sizing: border-box;
 }
 
-/* the routine needs more room than the form */
 body {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  min-height: 100vh;
   margin: 0;
   background: var(--background);
   color: var(--ink);
@@ -33,20 +29,21 @@ body {
   line-height: 1.5;
 }
 
-h1,
-h2 {
-  margin: 0;
-  font-family: var(--serif);
-  line-height: 1.25;
+button,
+.signup {
+  padding: 7px 18px;
+  border: 1px solid var(--paper);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-/* ---------- Left side ---------- */
-.brand {
+/* ---------- Top bar ---------- */
+header {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 48px;
   background: var(--navy);
   color: var(--paper);
 }
@@ -58,101 +55,153 @@ h2 {
   text-transform: uppercase;
 }
 
-h1 {
-  font-size: 30px;
+/* margin-left: auto pushes both buttons to the right corner */
+#open-login {
+  margin-left: auto;
+  background: none;
+  color: var(--paper);
 }
 
-.tagline {
-  margin: 12px 0 32px;
-  color: var(--line);
+.signup {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* ---------- Heading ---------- */
+/* the space at the bottom is where the routine comes up */
+.intro {
+  padding: 40px 48px 120px;
+  background: var(--navy);
+  color: var(--paper);
+}
+
+h1,
+h2 {
+  margin: 0;
   font-family: var(--serif);
-  font-size: 16px;
-  font-style: italic;
+  line-height: 1.2;
 }
 
-/* sample routine: days as rows, class times as columns */
-.routine {
+h1 {
+  font-size: 42px;
+}
+
+.intro p {
+  margin: 12px 0 0;
+  color: var(--line);
+  font-size: 16px;
+}
+
+/* ---------- Routine ---------- */
+/* the minus margin lifts the white sheet over the navy part */
+main {
+  margin-top: -80px;
+  padding: 0 48px;
+}
+
+.sheet {
+  padding: 20px 24px 24px;
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+table {
   width: 100%;
-  max-width: 680px;
+  min-width: 760px;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 12px;
 }
 
-.routine caption {
-  padding-bottom: 8px;
-  color: var(--line);
+caption {
+  padding-bottom: 12px;
+  color: var(--muted);
   text-align: left;
 }
 
-.routine th {
-  color: var(--line);
-  font-weight: 400;
+th {
+  padding: 6px 8px;
+  color: var(--navy);
+  font-weight: 600;
+  text-align: left;
 }
 
-.routine tbody td {
-  height: 40px;
-  border: 1px solid var(--navy-line);
-  text-align: center;
+/* the column of the days */
+thead td {
+  width: 80px;
 }
 
-.routine .class {
+tbody th {
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+tbody td {
+  height: 62px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+
+b {
+  display: block;
+  font-size: 14px;
+}
+
+.class {
   background: var(--navy-light);
   color: var(--navy);
 }
 
-.routine .lab {
-  background: var(--navy-line);
+.lab {
+  background: var(--navy);
+  color: var(--paper);
 }
 
-/* a class that was changed this week */
+.free {
+  color: var(--muted);
+  font-style: italic;
+}
+
 .changed {
   background: var(--amber-light);
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--amber);
 }
 
-.note {
-  margin: 16px 0 0;
-  color: var(--line);
+footer {
+  padding: 20px 48px;
+  color: var(--muted);
   font-size: 12px;
 }
 
-.note span {
-  margin-right: 8px;
-  padding: 2px 8px;
-}
-
-.university {
-  color: var(--line);
-  font-size: 12px;
-}
-
-/* ---------- Right side ---------- */
-.content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px;
-}
-
-.box {
-  width: 100%;
-  max-width: 440px;
-  padding: 32px;
+/* ---------- Login box, opens under the corner buttons ---------- */
+dialog {
+  width: 380px;
+  max-width: calc(100% - 32px);
+  margin: 68px 48px auto auto;
+  padding: 28px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 4px solid var(--navy);
+  color: var(--ink);
+}
+
+/* the page behind the open box */
+dialog::backdrop {
+  background: rgb(28 36 48 / 55%);
+}
+
+#close-login {
+  float: right;
+  padding: 4px 0;
+  background: none;
+  color: var(--muted);
 }
 
 h2 {
   margin-bottom: 20px;
   color: var(--navy);
   font-size: 24px;
-}
-
-.field {
-  margin-bottom: 16px;
 }
 
 label {
@@ -164,6 +213,7 @@ label {
 
 input {
   width: 100%;
+  margin-bottom: 16px;
   padding: 9px 10px;
   border: 1px solid var(--muted);
   border-radius: 0;
@@ -175,18 +225,10 @@ input:focus {
   outline: 1px solid var(--navy);
 }
 
-button {
+form button {
   width: 100%;
-  padding: 9px 16px;
   background: var(--navy);
-  border: 1px solid var(--navy);
   color: var(--paper);
-  font: inherit;
-  cursor: pointer;
-}
-
-a {
-  color: var(--navy);
 }
 
 #message {
@@ -198,20 +240,29 @@ a {
   font-weight: 600;
 }
 
-/* ---------- Phones: one column, form near the top ---------- */
+dialog p {
+  margin: 16px 0 0;
+}
+
+dialog a {
+  color: var(--navy);
+}
+
+/* ---------- Phones ---------- */
 @media (max-width: 759px) {
-  body {
-    display: block;
+  header,
+  .intro,
+  main,
+  footer {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
-  .brand,
-  .content {
-    padding: 28px 20px;
+  h1 {
+    font-size: 30px;
   }
 
-  .routine,
-  .note,
-  .university {
-    display: none;
+  dialog {
+    margin-right: 16px;
   }
 }

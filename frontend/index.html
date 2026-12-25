@@ -3,56 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in - Classora</title>
+  <title>Classora - class routine of BAIUST</title>
   <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
-  <section class="brand">
+  <header>
     <span class="wordmark">Classora</span>
-    <div>
-      <h1>Intelligent Academic Scheduling &amp; Productivity System</h1>
-      <p class="tagline">Your Campus. Your Time. Your Flow.</p>
+    <button id="open-login">Log in</button>
+    <a class="signup" href="/student-register.html">Sign up</a>
+  </header>
 
-      <table class="routine">
-        <caption>A sample week</caption>
+  <section class="intro">
+    <h1>Your Campus. Your Time. Your Flow.</h1>
+    <p>Intelligent Academic Scheduling &amp; Productivity System</p>
+  </section>
+
+  <main>
+    <div class="sheet">
+      <table>
+        <caption>A sample week: CSE-22, Section A</caption>
         <thead>
           <tr><td></td><th>08:00</th><th>08:55</th><th>09:50</th><th>11:05</th><th>12:00</th><th>12:55</th></tr>
         </thead>
         <tbody>
           <tr>
             <th>Sun</th>
-            <td class="class">CSE-315</td>
-            <td class="class">CSE-311</td>
-            <td class="class">CSE-313</td>
-            <td class="lab" colspan="3">CSE-316 Lab</td>
+            <td class="class"><b>CSE-315</b> Room 302</td>
+            <td class="class"><b>CSE-311</b> Room 302</td>
+            <td class="class"><b>CSE-313</b> Room 304</td>
+            <td class="lab" colspan="3"><b>CSE-316</b> Database Lab</td>
           </tr>
           <tr>
             <th>Mon</th>
-            <td class="class">CSE-317</td>
-            <td class="class">CSE-315</td>
-            <td></td>
-            <td class="class">CSE-311</td>
-            <td class="changed">CSE-313</td>
+            <td class="class"><b>CSE-317</b> Room 304</td>
+            <td class="class"><b>CSE-315</b> Room 302</td>
+            <td class="free">Free 80 min</td>
+            <td class="class"><b>CSE-311</b> Room 302</td>
+            <td class="changed"><b>CSE-313</b> <s>Room 304</s> Room 405</td>
             <td></td>
           </tr>
           <tr>
             <th>Tue</th>
-            <td class="lab" colspan="3">CSE-312 Lab</td>
-            <td class="class">CSE-317</td>
+            <td class="lab" colspan="3"><b>CSE-312</b> Network Lab</td>
+            <td class="class"><b>CSE-317</b> Room 304</td>
             <td></td>
             <td></td>
           </tr>
           <tr>
             <th>Wed</th>
-            <td class="class">CSE-313</td>
-            <td></td>
-            <td class="class">CSE-315</td>
-            <td class="lab" colspan="3">CSE-318 Lab</td>
+            <td class="class"><b>CSE-313</b> Room 304</td>
+            <td class="free">Free 60 min</td>
+            <td class="class"><b>CSE-315</b> Room 302</td>
+            <td class="lab" colspan="3"><b>CSE-318</b> Software Lab</td>
           </tr>
           <tr>
             <th>Thu</th>
-            <td class="class">CSE-311</td>
-            <td class="class">CSE-317</td>
+            <td class="class"><b>CSE-311</b> Room 302</td>
+            <td class="class"><b>CSE-317</b> Room 304</td>
             <td></td>
             <td></td>
             <td></td>
@@ -60,31 +67,28 @@
           </tr>
         </tbody>
       </table>
-      <p class="note"><span class="changed">CSE-313</span> Room changed. Students get a notification at once.</p>
-    </div>
-    <div class="university">Bangladesh Army International University of Science and Technology</div>
-  </section>
-
-  <main class="content">
-    <div class="box">
-      <h2>Log in</h2>
-
-      <form method="post">
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" autocomplete="current-password" required>
-        </div>
-        <p id="message" role="alert" hidden></p>
-        <button>Log in</button>
-      </form>
-
-      <p>No account yet? <a href="/student-register.html">Register</a></p>
     </div>
   </main>
+
+  <footer>Bangladesh Army International University of Science and Technology</footer>
+
+  <dialog id="login-box" aria-labelledby="login-title">
+    <button id="close-login">Close</button>
+    <h2 id="login-title">Log in</h2>
+
+    <form method="post">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="username" autofocus required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <p id="message" role="alert" hidden></p>
+      <button>Log in</button>
+    </form>
+
+    <p>No account yet? <a href="/student-register.html">Sign up</a></p>
+  </dialog>
 
   <script src="/js/index.js"></script>
 </body>
