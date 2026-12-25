@@ -23,6 +23,7 @@ app.use('/api/admin', require('./routes/dashboard'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/admin', require('./routes/user-list'));
 app.use('/api/routine', require('./routes/routine-upload'));
+app.use('/api/student', require('./routes/student-routine'));
 
 // Any error the routes did not handle comes here.
 app.use((error, req, res, next) => {

@@ -143,7 +143,7 @@ h1 {
 
 table {
   width: 100%;
-  min-width: 960px;
+  min-width: 1000px;
   background: var(--paper);
   border-collapse: collapse;
   table-layout: fixed;
