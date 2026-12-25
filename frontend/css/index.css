@@ -27,7 +27,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
   font-family: var(--serif);
   line-height: 1.25;
@@ -133,6 +134,25 @@ button {
 
 a {
   color: var(--ink);
+}
+
+/* ---------- Demo accounts ---------- */
+h3 {
+  margin: 32px 0 8px;
+  font-size: 15px;
+}
+
+table {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
 }
 
 /* ---------- Phones: one column, form near the top ---------- */
