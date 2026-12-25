@@ -2,6 +2,9 @@
 // The whole project uses one Database object, so there is only one pool of connections.
 const mysql = require('mysql2/promise');
 
+// MySQL 8 sends a public key before the password. We accept it only from our own computer.
+const isLocal = ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST);
+
 class Database {
   static #instance = null;
   static #allowed = false;
@@ -19,6 +22,7 @@ class Database {
       database: process.env.DB_NAME,
       timezone: '+06:00',
       dateStrings: true,
+      allowPublicKeyRetrieval: isLocal,
     });
     // NOW() in our SQL must give Bangladesh time
     this.#pool.on('connection', (connection) => {

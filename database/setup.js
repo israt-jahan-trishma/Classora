@@ -7,6 +7,9 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
+// MySQL 8 sends a public key before the password. We accept it only from our own computer.
+const isLocal = ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST);
+
 const departments = [
   ['CSE', 'Computer Science and Engineering'],
   ['EEE', 'Electrical and Electronic Engineering'],
@@ -107,6 +110,7 @@ async function setup() {
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
+    allowPublicKeyRetrieval: isLocal,
   });
 
   try {
