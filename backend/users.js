@@ -59,4 +59,31 @@ function saveLogin(userId, ipAddress, success) {
     [userId, ipAddress, success]);
 }
 
-module.exports = { findByEmail, findById, addUser, saveLogin };
+// Returns the faculty who wait for approval, the oldest first. The password hash is not taken.
+function findPendingFaculty() {
+  return db.query(`
+    SELECT u.user_id, u.first_name, u.last_name, u.email, u.created_at, f.designation, d.dept_code
+      FROM app_user u
+      JOIN faculty f ON f.user_id = u.user_id
+      JOIN department d ON d.dept_id = f.dept_id
+     WHERE u.account_status = 'Pending'
+     ORDER BY u.created_at`);
+}
+
+// Makes a waiting faculty account active and remembers which admin did it.
+// Returns false if this user is not a waiting faculty.
+function approveFaculty(userId, adminId) {
+  return db.transaction(async (connection) => {
+    const result = await connection.q(
+      `UPDATE app_user SET account_status = 'Active'
+        WHERE user_id = ? AND user_type = 'Faculty' AND account_status = 'Pending'`, [userId]);
+    if (result.affectedRows === 0) {
+      return false;
+    }
+    await connection.q('UPDATE faculty SET approved_by = ?, approved_at = NOW() WHERE user_id = ?',
+      [adminId, userId]);
+    return true;
+  });
+}
+
+module.exports = { findByEmail, findById, addUser, saveLogin, findPendingFaculty, approveFaculty };

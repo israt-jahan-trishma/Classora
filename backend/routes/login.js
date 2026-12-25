@@ -4,6 +4,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const users = require('../users');
+const { requireRole } = require('../auth');
 
 const router = express.Router();
 const homePages = { Student: '/student.html', Faculty: '/faculty.html', Admin: '/admin.html' };
@@ -55,27 +56,8 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
-// Returns the user id inside the token, or null if the token is wrong or too old.
-function readToken(req) {
-  const token = (req.headers.authorization || '').replace('Bearer ', '');
-  try {
-    return jwt.verify(token, process.env.JWT_SECRET).userId;
-  } catch {
-    return null;
-  }
-}
-
-router.get('/me', async (req, res, next) => {
-  try {
-    const userId = readToken(req);
-    const user = userId ? await users.findById(userId) : null;
-    if (!user || user.account_status !== 'Active') {
-      return res.status(401).json({ error: 'Please log in' });
-    }
-    res.json(forBrowser(user));
-  } catch (error) {
-    next(error);
-  }
+router.get('/me', requireRole('Student', 'Faculty', 'Admin'), (req, res) => {
+  res.json(forBrowser(req.user));
 });
 
 module.exports = router;

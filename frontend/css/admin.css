@@ -88,3 +88,13 @@ th {
   color: var(--muted);
   font-weight: 600;
 }
+
+.link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
