@@ -6,6 +6,10 @@
   --line: #d5dbe3;
   --paper: #ffffff;
   --background: #f3f5f8;
+  --green: #1e6b45;
+  --green-light: #e4f2ea;
+  --amber: #855600;
+  --amber-light: #fcf1d8;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -93,35 +97,121 @@ main {
   padding: 28px 32px;
 }
 
-/* ---------- Account details ---------- */
+/* ---------- Heading ---------- */
 h1 {
-  margin: 0 0 20px;
+  margin: 0;
   color: var(--navy);
   font-family: var(--serif);
   font-size: 26px;
   line-height: 1.25;
 }
 
-table {
-  width: 100%;
-  max-width: 800px;
+#info {
+  margin: 4px 0 20px;
+  color: var(--muted);
+}
+
+.notice {
+  margin: 0 0 20px;
+  padding: 8px 12px;
+  background: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  color: var(--amber);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+/* ---------- Running now and next class ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  padding: 16px 20px;
+  background: var(--paper);
+  border: 1px solid var(--navy);
+}
+
+.card strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-variant-numeric: lining-nums;
+}
+
+.now {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+/* ---------- Class lists ---------- */
+.panel {
+  margin-bottom: 24px;
   background: var(--paper);
   border: 1px solid var(--line);
+}
+
+.panel h2 {
+  padding: 12px 14px;
+}
+
+/* a wide table scrolls inside this box */
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
   border-collapse: collapse;
 }
 
 th,
 td {
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
   text-align: left;
+  white-space: nowrap;
 }
 
 th {
-  width: 160px;
   background: var(--navy-light);
   color: var(--navy);
+  font-size: 13px;
   font-weight: 600;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* ---------- Status labels ---------- */
+.badge {
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.finished {
+  color: var(--muted);
+}
+
+.running {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.upcoming {
+  background: var(--navy-light);
+  color: var(--navy);
 }
 
 /* ---------- Phones: the menu goes on top ---------- */

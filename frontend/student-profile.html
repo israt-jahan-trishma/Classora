@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile - Classora</title>
+  <link rel="stylesheet" href="/css/student-profile.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">Classora</span>
+    <span>Student portal</span>
+    <button id="logout">Log out</button>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <a href="/student.html">Today</a>
+      <a href="/student-routine.html">Weekly routine</a>
+      <a href="/student-profile.html" aria-current="page">My profile</a>
+    </nav>
+
+    <main>
+      <h1 id="name"></h1>
+      <table>
+        <tr>
+          <th>Student ID</th>
+          <td id="student_no"></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td id="email"></td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td id="dept_code"></td>
+        </tr>
+        <tr>
+          <th>Batch</th>
+          <td id="batch"></td>
+        </tr>
+        <tr>
+          <th>Section</th>
+          <td id="section"></td>
+        </tr>
+        <tr>
+          <th>Lab group</th>
+          <td id="group_name"></td>
+        </tr>
+      </table>
+
+      <h2>Change section and group</h2>
+      <p class="hint">Your routine changes with your section and group.</p>
+      <form>
+        <div>
+          <label for="section-list">Section</label>
+          <select id="section-list"></select>
+        </div>
+        <div>
+          <label for="group-list">Lab group</label>
+          <select id="group-list"></select>
+        </div>
+        <button>Save</button>
+      </form>
+      <p id="message" role="status" hidden></p>
+    </main>
+  </div>
+
+  <script src="/js/student-profile.js"></script>
+</body>
+</html>

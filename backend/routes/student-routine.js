@@ -8,9 +8,9 @@ const router = express.Router();
 // Returns the semester that is running today, or else the newest one.
 function getSemester() {
   return db.one(`
-    SELECT semester_id, semester_name
+    SELECT semester_id, semester_name, CURDATE() BETWEEN start_date AND end_date AS is_running
       FROM semester
-     ORDER BY CURDATE() BETWEEN start_date AND end_date DESC, start_date DESC
+     ORDER BY is_running DESC, start_date DESC
      LIMIT 1`);
 }
 
@@ -41,6 +41,7 @@ router.get('/week', requireRole('Student'), async (req, res, next) => {
     const semester = await getSemester();
     res.json({
       semester: semester ? semester.semester_name : null,
+      is_running: Boolean(semester && semester.is_running),
       section: `${req.user.batch}, Section ${req.user.section}, Group ${req.user.group_name}`,
       periods: await getPeriods(),
       slots: semester ? await getClasses(req.user.user_id, semester.semester_id) : [],
