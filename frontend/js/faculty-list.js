@@ -1,0 +1,72 @@
+const message = document.getElementById('message');
+const tableBox = document.querySelector('.table-box');
+const tableBody = document.querySelector('tbody');
+
+// Sends a request with the login token and returns the answer.
+async function send(path, method = 'GET') {
+  const response = await fetch(path, {
+    method,
+    headers: { Authorization: 'Bearer ' + localStorage.getItem('token') },
+  });
+  const answer = await response.json();
+
+  if (response.status === 401 || response.status === 403) {
+    location.href = '/index.html'; // only an admin may use this page
+  }
+  if (!response.ok) {
+    throw new Error(answer.error);
+  }
+  return answer;
+}
+
+// Makes one table row with all details and a Delete button at the end.
+function makeRow(faculty) {
+  const row = document.createElement('tr');
+  const name = faculty.first_name + ' ' + faculty.last_name;
+  const details = [
+    name,
+    faculty.email,
+    faculty.phone || '-',
+    faculty.designation,
+    faculty.dept_code,
+    faculty.account_status,
+    faculty.approved_at ? faculty.approved_at.slice(0, 16) : '-',
+    faculty.created_at.slice(0, 16),
+  ];
+  details.forEach((text) => {
+    row.insertCell().textContent = text;
+  });
+
+  const button = document.createElement('button');
+  button.textContent = 'Delete';
+  button.addEventListener('click', () => remove(faculty.user_id, name));
+  row.insertCell().append(button);
+  return row;
+}
+
+// Gets everyone from the server and fills the table. firstText is written before the count.
+async function loadList(firstText = '') {
+  try {
+    const list = await send('/api/admin/faculty');
+    tableBody.replaceChildren(...list.map(makeRow));
+    tableBox.hidden = list.length === 0;
+    message.textContent = `${firstText}Total: ${list.length}`;
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+// Asks first, then deletes the person and loads the list again.
+async function remove(userId, name) {
+  if (!confirm(`Delete ${name} and all of their information? This cannot be undone.`)) {
+    return;
+  }
+  try {
+    await send('/api/admin/users/' + userId, 'DELETE');
+    await loadList(`${name} is deleted. `);
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+loadList();

@@ -20,6 +20,7 @@ app.use('/api/auth', require('./routes/options'));
 app.use('/api/auth', require('./routes/login'));
 app.use('/api/auth', require('./routes/register'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/admin', require('./routes/user-list'));
 
 // Any error the routes did not handle comes here.
 app.use((error, req, res, next) => {
